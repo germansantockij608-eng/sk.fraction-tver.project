@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Следственный комитет RP-проекта «Название»</title>
+  <meta name="description" content="Демонстрационный сайт для ролевого проекта. Не является официальным сайтом государственного органа.">
+  <style>
+    :root{
+      --navy:#0b1f3a;
+      --navy2:#132f57;
+      --gold:#c9a227;
+      --bg:#f4f6f9;
+      --card:#fff;
+      --text:#142033;
+      --muted:#5b677a;
+      --border:#dce3ee;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.6;
+    }
+    a{color:inherit}
+    .container{width:min(1120px,92%);margin:0 auto}
+
+    .rp-banner{
+      background:#3d2b00;
+      color:#ffe8a3;
+      text-align:center;
+      font-size:13px;
+      padding:8px 12px;
+    }
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(11,31,58,.96);
+      color:#fff;
+      backdrop-filter:blur(8px);
+      border-bottom:3px solid var(--gold);
+    }
+    .header-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:12px 0;
+      position:relative;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+    }
+    .emblem{
+      width:46px;
+      height:46px;
+      border-radius:12px;
+      background:linear-gradient(145deg,var(--gold),#8f6f0d);
+      color:#101820;
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      letter-spacing:.5px;
+      box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);
+      flex:0 0 auto;
+    }
+    .brand strong{display:block;font-size:16px;line-height:1.2}
+    .brand small{display:block;color:#c9d6ea;font-size:12px}
+
+    .nav{display:flex;align-items:center;gap:18px;font-size:14px}
+    .nav a{text-decoration:none;color:#dbe6f7}
+    .nav a:hover{color:#fff}
+
+    .btn{
+      display:inline-block;
+      padding:12px 18px;
+      border-radius:999px;
+      background:var(--gold);
+      color:#151515;
+      text-decoration:none;
+      font-weight:700;
+      border:0;
+      cursor:pointer;
+    }
+    .btn:hover{filter:brightness(1.06)}
+    .btn-small{padding:9px 14px;font-size:13px}
+    .btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+
+    .nav-toggle{
+      display:none;
+      background:transparent;
+      color:#fff;
+      border:1px solid rgba(255,255,255,.3);
+      border-radius:10px;
+      font-size:20px;
+      padding:6px 10px;
+      cursor:pointer;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,var(--navy),#071426 60%,#102b4f);
+      color:#fff;
+      padding:72px 0 56px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      right:-120px;
+      top:-120px;
+      width:380px;
+      height:380px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(201,162,39,.25),transparent 65%);
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.4fr .8fr;
+      gap:36px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+    .eyebrow{
+      display:inline-block;
+      padding:6px 10px;
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:999px;
+      color:#ffe8a3;
+      font-size:12px;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+    }
+    h1{
+      font-size:clamp(30px,5vw,52px);
+      line-height:1.08;
+      margin:18px 0 14px;
+    }
+    .hero p{color:#c9d6ea;max-width:720px;margin:0 0 24px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-card{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:20px;
+      padding:22px;
+    }
+    .hero-card h3{margin:0 0 10px;font-size:18px}
+    .hero-card ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+    .hero-card li{display:flex;gap:10px;align-items:flex-start;color:#dbe6f7;font-size:14px}
+    .hero-card b{color:#fff}
+    .dot{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--gold);
+      margin-top:7px;
+      flex:0 0 auto;
+    }
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+    .stat{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:14px;
+      padding:14px;
+    }
+    .stat strong{display:block;font-size:22px;color:#ffe8a3}
+    .stat span{font-size:12px;color:#c9d6ea}
+
+    .section{padding:64px 0}
+    .section.alt{background:#eef2f7}
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:20px;
+      margin-bottom:26px;
+    }
+    .section-head h2{margin:0;font-size:clamp(24px,3vw,34px)}
+    .section-head p{margin:6px 0 0;color:var(--muted);max-width:650px}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:0 10px 30px rgba(11,31,58,.05);
+    }
+    .card h3{margin:0 0 10px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .tag{
+      display:inline-block;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      color:#7a5d00;
+      background:#fff3c4;
+      padding:4px 8px;
+      border-radius:999px;
+      margin-bottom:12px;
+      font-weight:700;
+    }
+
+    .list{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+    .list li{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:14px 16px;
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      align-items:center;
+    }
+    .list a{color:#0b4ea2;text-decoration:none;font-weight:600}
+
+    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .contact-card{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:20px;
+    }
+    .contact-card h3{margin:0 0 8px;font-size:16px}
+    .contact-card p{margin:0;color:var(--muted);font-size:14px}
+
+    .form-wrap{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:24px;
+      box-shadow:0 12px 34px rgba(11,31,58,.06);
+    }
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:grid;gap:6px}
+    .field.full{grid-column:1/-1}
+    label{font-size:13px;font-weight:700}
+    input,select,textarea{
+      width:100%;
+      padding:12px 14px;
+      border:1px solid #cbd6e5;
+      border-radius:12px;
+      font:inherit;
+      background:#fbfcff;
+      color:var(--text);
+    }
+    textarea{min-height:120px;resize:vertical}
+    .check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
+    .check input{width:auto;margin-top:4px}
+    .form-note{font-size:12px;color:var(--muted);margin:10px 0 0}
+    .form-status{margin-top:12px;font-size:14px;font-weight:600;color:#0b6b3a}
+
+    .disclaimer{
+      background:#fff8e1;
+      border:1px solid #f0d98a;
+      color:#5c4700;
+      border-radius:14px;
+      padding:14px 16px;
+      font-size:13px;
+      margin-top:18px;
+    }
+
+    footer{background:var(--navy);color:#c9d6ea;padding:32px 0;font-size:13px}
+    .footer-grid{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    footer strong{color:#fff}
+
+    @media (max-width:900px){
+      .hero-grid,.grid-3,.contact-grid{grid-template-columns:1fr}
+      .section-head{flex-direction:column;align-items:flex-start}
+      .nav{
+        display:none;
+        position:absolute;
+        left:0;right:0;top:74px;
+        background:#0b1f3a;
+        border:1px solid rgba(255,255,255,.15);
+        border-radius:14px;
+        padding:14px;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
+        box-shadow:0 18px 40px rgba(0,0,0,.35);
+      }
+      .nav.open{display:flex}
+      .nav-toggle{display:block}
+      .form-grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .brand strong{font-size:14px}
+      .brand small{font-size:11px}
+      .hero{padding:48px 0 42px}
+      .section{padding:48px 0}
+      .list li{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="rp-banner">
+    Демонстрационный RP-сайт. Не является официальным сайтом государственного органа.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="emblem">СК</span>
+        <span>
+          <strong>Следственный комитет</strong>
+          <small>RP-проект «Название проекта»</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+
+      <nav class="nav" id="nav">
+        <a href="#news">Новости</a>
+        <a href="#structure">Структура</a>
+        <a href="#documents">Документы</a>
+        <a href="#contacts">Контакты</a>
+        <a class="btn btn-small" href="#appeal">Обращение</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">RP-демо · GitHub Pages</span>
+          <h1>Следственный комитет RP-проекта «Название»</h1>
+          <p>
+            Официальный раздел внутри ролевого проекта: приём обращений, новости,
+            структура подразделений и контакты дежурной части. Все данные и должности — вымышленные.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#appeal">Подать обращение</a>
+            <a class="btn btn-outline" href="#contacts">Связаться</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>24/7</strong><span>дежурная часть в RP</span></div>
+            <div class="stat"><strong>3</strong><span>отдела в структуре</span></div>
+            <div class="stat"><strong>RP</strong><span>игровой проект</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Быстрый доступ</h3>
+          <ul>
+            <li><span class="dot"></span><span><b>Приём обращений:</b> форма ниже или Discord-тикет.</span></li>
+            <li><span class="dot"></span><span><b>Дежурная часть:</b> укажите игровой ник и сервер.</span></li>
+            <li><span class="dot"></span><span><b>Документы:</b> устав, регламент, бланки.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Новости ведомства</h2>
+            <p>Раздел для RP-событий, наборов в состав и внутренних объявлений.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag">Набор</span>
+            <h3>Открыт набор в следственный отдел</h3>
+            <p>Требования: возраст персонажа от 18 лет, знание регламента RP, отсутствие активных нарушений. Заявки — через форму обращений.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Событие</span>
+            <h3>Проверка по делу №RP-014</h3>
+            <p>Публичный отчёт о завершении проверки. Все совпадения с реальными лицами и организациями случайны.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Регламент</span>
+            <h3>Обновлён порядок подачи обращений</h3>
+            <p>Теперь в обращении нужно указывать игровой ник, сервер и краткое описание ситуации. Это ускорит обработку.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="structure">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Структура</h2>
+            <p>Замените названия отделов и должности под ваш RP-проект.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Руководство</h3>
+            <p>Председатель, заместители, приём по стратегическим вопросам и жалобам на сотрудников.</p>
+          </article>
+          <article class="card">
+            <h3>Отдел расследований</h3>
+            <p>Ведение RP-дел, сбор доказательств, взаимодействие с другими фракциями и полицией.</p>
+          </article>
+          <article class="card">
+            <h3>Отдел собственной безопасности</h3>
+            <p>Проверка сотрудников, внутренние регламенты, контроль RP-дисциплины.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="documents">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Документы</h2>
+            <p>Ссылки можно заменить на PDF, Google Docs или страницы внутри репозитория.</p>
+          </div>
+        </div>
+
+        <ul class="list">
+          <li><span>Устав RP-ведомства</span><a href="#" aria-disabled="true">Скачать / открыть</a></li>
+          <li><span>Регламент подачи обращений</span><a href="#" aria-disabled="true">Скачать / открыть</a></li>
+          <li><span>Форма рапорта сотрудника</span><a href="#" aria-disabled="true">Скачать / открыть</a></li>
+          <li><span>Правила RP-взаимодействия</span><a href="#" aria-disabled="true">Скачать / открыть</a></li>
+        </ul>
+
+        <div class="disclaimer">
+          Важно: это демонстрационный шаблон для ролевого проекта. Не используйте официальную символику,
+          наименования и контакты реальных государственных органов. Добавьте пометку «RP» и вымышленное название проекта.
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Контакты</h2>
+            <p>Замените данные на игровые: Discord, сервер, почта проекта.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Дежурная часть</h3>
+            <p>Discord: <b>#ск-дежурная</b><br>Сервер: <b>RP-сервер №1</b></p>
+          </div>
+          <div class="contact-card">
+            <h3>Приём обращений</h3>
+            <p>Почта: <b>rp-sk@example.com</b><br>Тикеты: <b>#обращения-ск</b></p>
+          </div>
+          <div class="contact-card">
+            <h3>Время работы</h3>
+            <p>Пн–Вс: <b>по RP-расписанию</b><br>Ответ: <b>до 24 игровых часов</b></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="appeal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Подать обращение</h2>
+            <p>
+              Форма демонстрационная: GitHub Pages не принимает данные на сервер.
+              После отправки откроется почтовый клиент с готовым письмом.
+            </p>
+          </div>
+        </div>
+
+        <form class="form-wrap" id="appealForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Игровой ник / ФИО персонажа</label>
+              <input id="name" name="name" required placeholder="Например: Ivan_RP">
+            </div>
+            <div class="field">
+              <label for="contact">Контакт для ответа</label>
+              <input id="contact" name="contact" required placeholder="Discord / email">
+            </div>
+            <div class="field">
+              <label for="server">Сервер / проект</label>
+              <input id="server" name="server" placeholder="Например: RP-сервер №1">
+            </div>
+            <div class="field">
+              <label for="type">Тип обращения</label>
+              <select id="type" name="type">
+                <option>Заявление о RP-нарушении</option>
+                <option>Жалоба на сотрудника</option>
+                <option>Заявка на набор</option>
+                <option>Иной вопрос</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="message">Текст обращения</label>
+              <textarea id="message" name="message" required placeholder="Кратко опишите ситуацию, укажите время, участников и доказательства."></textarea>
+            </div>
+            <div class="field full">
+              <label class="check">
+                <input type="checkbox" required>
+                <span>Подтверждаю, что это RP-обращение, данные вымышленные, и я не отправляю реальные персональные данные.</span>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn" type="submit" style="margin-top:14px">Сформировать письмо</button>
+          <p class="form-note">
+            Для реальной отправки замените <b>rp-sk@example.com</b> в скрипте ниже на почту проекта.
+          </p>
+          <div class="form-status" id="formStatus" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Следственный комитет RP-проекта «Название»</strong><br>
+        Демонстрационный сайт для ролевого проекта.
+      </div>
+      <div>
+        © <span id="year"></span> RP-проект. Не официальный сайт.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Мобильное меню
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('nav');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Год в футере
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Демо-форма: формирует mailto-письмо
+    const form = document.getElementById('appealForm');
+    const status = document.getElementById('formStatus');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const data = new FormData(form);
+
+      const name = data.get('name') || '';
+      const contact = data.get('contact') || '';
+      const server = data.get('server') || '';
+      const type = data.get('type') || '';
+      const message = data.get('message') || '';
+
+      const mail = 'rp-sk@example.com'; // ЗАМЕНИТЕ НА ПОЧТУ ПРОЕКТА
+      const subject = encodeURIComponent('Обращение с RP-сайта Следственного комитета');
+      const body = encodeURIComponent(
+        'Тип обращения: ' + type + '\n' +
+        'Игровой ник / персонаж: ' + name + '\n' +
+        'Контакт: ' + contact + '\n' +
+        'Сервер / проект: ' + server + '\n\n' +
+        'Текст обращения:\n' + message
+      );
+
+      status.textContent = 'Открывается почтовый клиент. Если он не настроен — скопируйте данные и отправьте вручную.';
+      window.location.href = 'mailto:' + mail + '?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
